@@ -1,0 +1,357 @@
+{
+  "description": "Manually labeled synthetic cases. Expected findings follow documented default policies; not a production dataset.",
+  "cases": [
+    {
+      "name": "touching boundaries",
+      "candidate": "1\n00:00:01,000 --> 00:00:03,000\nMorning light.\n\n2\n00:00:03,000 --> 00:00:05,000\nA new scene.\n",
+      "reference": null,
+      "expected": {
+        "exit_code": 0,
+        "timeline": [],
+        "comparison": [],
+        "reference_errors": [],
+        "comparison_status": "not-requested"
+      }
+    },
+    {
+      "name": "UTF-8 BOM and CRLF",
+      "candidate": "﻿1\r\n00:00:01,000 --> 00:00:03,000\r\nMorning light.\r\n\r\n2\r\n00:00:03,000 --> 00:00:05,000\r\nA new scene.\r\n",
+      "reference": null,
+      "expected": {
+        "exit_code": 0,
+        "timeline": [],
+        "comparison": [],
+        "reference_errors": [],
+        "comparison_status": "not-requested"
+      }
+    },
+    {
+      "name": "Unicode and inline formatting",
+      "candidate": "1\n00:00:01,000 --> 00:00:03,000\n<i>Café</i> शांति\n",
+      "reference": null,
+      "expected": {
+        "exit_code": 0,
+        "timeline": [],
+        "comparison": [],
+        "reference_errors": [],
+        "comparison_status": "not-requested"
+      }
+    },
+    {
+      "name": "exact 700ms duration",
+      "candidate": "1\n00:00:01,000 --> 00:00:01,700\nA pause.\n",
+      "reference": null,
+      "expected": {
+        "exit_code": 0,
+        "timeline": [],
+        "comparison": [],
+        "reference_errors": [],
+        "comparison_status": "not-requested"
+      }
+    },
+    {
+      "name": "exact 20 cps",
+      "candidate": "1\n00:00:01,000 --> 00:00:02,000\n12345678901234567890\n",
+      "reference": null,
+      "expected": {
+        "exit_code": 0,
+        "timeline": [],
+        "comparison": [],
+        "reference_errors": [],
+        "comparison_status": "not-requested"
+      }
+    },
+    {
+      "name": "short cue",
+      "candidate": "1\n00:00:01,000 --> 00:00:01,500\nWait.\n",
+      "reference": null,
+      "expected": {
+        "exit_code": 1,
+        "timeline": [
+          "short-duration"
+        ],
+        "comparison": [],
+        "reference_errors": [],
+        "comparison_status": "not-requested"
+      }
+    },
+    {
+      "name": "long cue",
+      "candidate": "1\n00:00:01,000 --> 00:00:09,000\nA calm moment.\n",
+      "reference": null,
+      "expected": {
+        "exit_code": 1,
+        "timeline": [
+          "long-duration"
+        ],
+        "comparison": [],
+        "reference_errors": [],
+        "comparison_status": "not-requested"
+      }
+    },
+    {
+      "name": "fast text",
+      "candidate": "1\n00:00:01,000 --> 00:00:02,000\nOne two three four five.\n",
+      "reference": null,
+      "expected": {
+        "exit_code": 1,
+        "timeline": [
+          "fast-text"
+        ],
+        "comparison": [],
+        "reference_errors": [],
+        "comparison_status": "not-requested"
+      }
+    },
+    {
+      "name": "wide line",
+      "candidate": "1\n00:00:01,000 --> 00:00:04,000\nA single line with more than forty-two letters.\n",
+      "reference": null,
+      "expected": {
+        "exit_code": 1,
+        "timeline": [
+          "long-line"
+        ],
+        "comparison": [],
+        "reference_errors": [],
+        "comparison_status": "not-requested"
+      }
+    },
+    {
+      "name": "three lines",
+      "candidate": "1\n00:00:01,000 --> 00:00:04,000\nFirst\nSecond\nThird\n",
+      "reference": null,
+      "expected": {
+        "exit_code": 1,
+        "timeline": [
+          "too-many-lines"
+        ],
+        "comparison": [],
+        "reference_errors": [],
+        "comparison_status": "not-requested"
+      }
+    },
+    {
+      "name": "overlap",
+      "candidate": "1\n00:00:01,000 --> 00:00:03,000\nMorning light.\n\n2\n00:00:02,900 --> 00:00:05,000\nA new scene.\n",
+      "reference": null,
+      "expected": {
+        "exit_code": 1,
+        "timeline": [
+          "overlap"
+        ],
+        "comparison": [],
+        "reference_errors": [],
+        "comparison_status": "not-requested"
+      }
+    },
+    {
+      "name": "out of order but no overlap",
+      "candidate": "2\n00:00:03,000 --> 00:00:05,000\nA new scene.\n\n1\n00:00:01,000 --> 00:00:03,000\nMorning light.\n",
+      "reference": null,
+      "expected": {
+        "exit_code": 1,
+        "timeline": [
+          "out-of-order"
+        ],
+        "comparison": [],
+        "reference_errors": [],
+        "comparison_status": "not-requested"
+      }
+    },
+    {
+      "name": "duplicate number",
+      "candidate": "1\n00:00:01,000 --> 00:00:03,000\nMorning light.\n\n1\n00:00:03,000 --> 00:00:05,000\nAnother cue.\n",
+      "reference": null,
+      "expected": {
+        "exit_code": 1,
+        "timeline": [
+          "duplicate-index"
+        ],
+        "comparison": [],
+        "reference_errors": [],
+        "comparison_status": "not-requested"
+      }
+    },
+    {
+      "name": "invalid timestamp",
+      "candidate": "1\n00:00:01.000 --> 00:00:03,000\nMorning light.\n",
+      "reference": null,
+      "expected": {
+        "exit_code": 1,
+        "timeline": [
+          "bad-timing"
+        ],
+        "comparison": [],
+        "reference_errors": [],
+        "comparison_status": "not-requested"
+      }
+    },
+    {
+      "name": "zero duration",
+      "candidate": "1\n00:00:01,000 --> 00:00:01,000\nStop.\n",
+      "reference": null,
+      "expected": {
+        "exit_code": 1,
+        "timeline": [
+          "nonpositive-duration"
+        ],
+        "comparison": [],
+        "reference_errors": [],
+        "comparison_status": "not-requested"
+      }
+    },
+    {
+      "name": "missing caption text",
+      "candidate": "1\n00:00:01,000 --> 00:00:03,000\n",
+      "reference": null,
+      "expected": {
+        "exit_code": 1,
+        "timeline": [
+          "empty-text"
+        ],
+        "comparison": [],
+        "reference_errors": [],
+        "comparison_status": "not-requested"
+      }
+    },
+    {
+      "name": "empty export",
+      "candidate": "",
+      "reference": null,
+      "expected": {
+        "exit_code": 1,
+        "timeline": [
+          "empty-file"
+        ],
+        "comparison": [],
+        "reference_errors": [],
+        "comparison_status": "not-requested"
+      }
+    },
+    {
+      "name": "normalized reference wrap",
+      "candidate": "1\n00:00:01,000 --> 00:00:03,000\nMorning\nlight.\n",
+      "reference": "1\n00:00:01,000 --> 00:00:03,000\nMorning light.\n",
+      "expected": {
+        "exit_code": 0,
+        "timeline": [],
+        "comparison": [],
+        "reference_errors": [],
+        "comparison_status": "complete"
+      }
+    },
+    {
+      "name": "exact positive 100ms tolerance",
+      "candidate": "1\n00:00:01,100 --> 00:00:03,100\nMorning light.\n",
+      "reference": "1\n00:00:01,000 --> 00:00:03,000\nMorning light.\n",
+      "expected": {
+        "exit_code": 0,
+        "timeline": [],
+        "comparison": [],
+        "reference_errors": [],
+        "comparison_status": "complete"
+      }
+    },
+    {
+      "name": "negative 101ms drift",
+      "candidate": "1\n00:00:00,899 --> 00:00:02,899\nMorning light.\n",
+      "reference": "1\n00:00:01,000 --> 00:00:03,000\nMorning light.\n",
+      "expected": {
+        "exit_code": 1,
+        "timeline": [],
+        "comparison": [
+          "timing-drift"
+        ],
+        "reference_errors": [],
+        "comparison_status": "complete"
+      }
+    },
+    {
+      "name": "only reference cue missing",
+      "candidate": "1\n00:00:01,000 --> 00:00:03,000\nMorning light.\n",
+      "reference": "1\n00:00:01,000 --> 00:00:03,000\nMorning light.\n\n2\n00:00:03,000 --> 00:00:05,000\nA new scene.\n",
+      "expected": {
+        "exit_code": 1,
+        "timeline": [],
+        "comparison": [
+          "missing-cue"
+        ],
+        "reference_errors": [],
+        "comparison_status": "complete"
+      }
+    },
+    {
+      "name": "only candidate cue extra",
+      "candidate": "1\n00:00:01,000 --> 00:00:03,000\nMorning light.\n\n2\n00:00:03,000 --> 00:00:05,000\nA new scene.\n",
+      "reference": "1\n00:00:01,000 --> 00:00:03,000\nMorning light.\n",
+      "expected": {
+        "exit_code": 1,
+        "timeline": [],
+        "comparison": [
+          "extra-cue"
+        ],
+        "reference_errors": [],
+        "comparison_status": "complete"
+      }
+    },
+    {
+      "name": "changed wording",
+      "candidate": "1\n00:00:01,000 --> 00:00:03,000\nEvening light.\n",
+      "reference": "1\n00:00:01,000 --> 00:00:03,000\nMorning light.\n",
+      "expected": {
+        "exit_code": 1,
+        "timeline": [],
+        "comparison": [
+          "text-mismatch"
+        ],
+        "reference_errors": [],
+        "comparison_status": "complete"
+      }
+    },
+    {
+      "name": "ambiguous duplicate",
+      "candidate": "1\n00:00:01,000 --> 00:00:03,000\nMorning light.\n\n1\n00:00:03,000 --> 00:00:05,000\nAgain.\n",
+      "reference": "1\n00:00:01,000 --> 00:00:03,000\nMorning light.\n",
+      "expected": {
+        "exit_code": 1,
+        "timeline": [
+          "duplicate-index"
+        ],
+        "comparison": [
+          "ambiguous-match"
+        ],
+        "reference_errors": [],
+        "comparison_status": "complete"
+      }
+    },
+    {
+      "name": "invalid reference skips alignment",
+      "candidate": "1\n00:00:01,000 --> 00:00:03,000\nMorning light.\n",
+      "reference": "1\n00:00:01,000 --> 00:00:03.000\nMorning light.\n",
+      "expected": {
+        "exit_code": 1,
+        "timeline": [],
+        "comparison": [],
+        "reference_errors": [
+          "bad-timing"
+        ],
+        "comparison_status": "skipped-parse-errors"
+      }
+    },
+    {
+      "name": "malformed candidate recovers later cue",
+      "candidate": "1\n00:00:01.000 --> 00:00:03,000\nMorning light.\n\n2\n00:00:03,000 --> 00:00:05,000\nA new scene.\n",
+      "reference": "1\n00:00:01,000 --> 00:00:03,000\nMorning light.\n\n2\n00:00:03,000 --> 00:00:05,000\nA new scene.\n",
+      "expected": {
+        "exit_code": 1,
+        "timeline": [
+          "bad-timing"
+        ],
+        "comparison": [],
+        "reference_errors": [],
+        "comparison_status": "skipped-parse-errors"
+      }
+    }
+  ]
+}
